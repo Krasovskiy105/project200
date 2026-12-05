@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тренировка концентрации</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #10131c;
+    color: #f5f6fa;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 25px 18px 50px;
+}
+
+header {
+    text-align: center;
+    padding: 35px 10px;
+}
+
+header h1 {
+    font-size: clamp(27px, 6vw, 42px);
+    margin-bottom: 12px;
+}
+
+header p {
+    color: #9299aa;
+    line-height: 1.6;
+}
+
+.accent {
+    color: #f5c542;
+}
+
+.stats {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 20px 0 35px;
+}
+
+.stat {
+    background: #1b2030;
+    border: 1px solid #303749;
+    padding: 13px 22px;
+    border-radius: 12px;
+    color: #aab1c1;
+}
+
+.stat strong {
+    color: white;
+    display: block;
+    font-size: 21px;
+    margin-top: 5px;
+}
+
+.games {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    background: #1b2030;
+    border: 1px solid #303749;
+    border-radius: 17px;
+    padding: 23px;
+    transition: .2s;
+}
+
+.card:hover {
+    border-color: #f5c542;
+    transform: translateY(-4px);
+}
+
+.icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    font-size: 20px;
+}
+
+.card p {
+    color: #aab1c1;
+    line-height: 1.5;
+    min-height: 65px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 10px;
+    padding: 14px 20px;
+    transition: .2s;
+}
+
+.primary {
+    background: #f5c542;
+    color: #171923;
+    width: 100%;
+}
+
+.primary:hover {
+    background: #ffda70;
+}
+
+.secondary {
+    background: #303749;
+    color: white;
+}
+
+.game-screen {
+    display: none;
+    background: #1b2030;
+    border: 1px solid #303749;
+    border-radius: 18px;
+    padding: 25px 18px;
+    text-align: center;
+}
+
+.game-screen h2 {
+    margin-top: 5px;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.game-info div {
+    color: #aab1c1;
+}
+
+.game-info strong {
+    display: block;
+    color: #f5c542;
+    font-size: 23px;
+    margin-top: 6px;
+}
+
+.big-word {
+    font-size: clamp(35px, 10vw, 65px);
+    font-weight: bold;
+    margin: 45px 0;
+    min-height: 75px;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    max-width: 450px;
+    margin: auto;
+}
+
+.answer {
+    min-height: 55px;
+    color: white;
+    border: 2px solid #414a60;
+    background: #252c3e;
+}
+
+.answer:active {
+    transform: scale(.96);
+}
+
+.progress {
+    height: 7px;
+    background: #303749;
+    border-radius: 10px;
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #f5c542;
+    transition: .2s;
+}
+
+.schulte {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+    max-width: 390px;
+    margin: 25px auto;
+}
+
+.cell {
+    aspect-ratio: 1;
+    background: #303749;
+    color: white;
+    border-radius: 9px;
+    font-size: clamp(16px, 4vw, 23px);
+    padding: 0;
+}
+
+.cell.done {
+    background: #245c4a;
+    color: #a5e9c5;
+}
+
+.cell.wrong {
+    background: #8b3540;
+}
+
+.search-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    max-width: 400px;
+    margin: 25px auto;
+}
+
+.search-cell {
+    aspect-ratio: 1;
+    background: #303749;
+    color: white;
+    font-size: clamp(19px, 5vw, 28px);
+    padding: 0;
+}
+
+.search-cell.found {
+    background: #245c4a;
+    opacity: .6;
+}
+
+.result {
+    display: none;
+    text-align: center;
+    padding: 30px 10px;
+}
+
+.result h2 {
+    font-size: 29px;
+}
+
+.result-score {
+    color: #f5c542;
+    font-size: 48px;
+    font-weight: bold;
+    margin: 20px;
+}
+
+.back {
+    margin-top: 20px;
+    width: 100%;
+}
+
+@media(max-width: 450px) {
+15:17
+.container {
+        padding: 12px;
+    }
+
+    .game-screen {
+        padding: 20px 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>Проверь свою <span class="accent">концентрацию</span></h1>
+    <p>Три игровых испытания для тренировки внимания и скорости реакции.</p>
+</header>
+
+<div class="stats">
+    <div class="stat">
+        Пройдено игр
+        <strong id="totalGames">0</strong>
+    </div>
+    <div class="stat">
+        Лучший результат
+        <strong id="bestScore">0</strong>
+    </div>
+</div>
+
+<div id="menu" class="games">
+
+    <div class="card">
+        <div class="icon">🎨 </div>
+        <h2>Тест Струпа</h2>
+        <p>Игнорируй значение слова и определяй цвет, которым оно написано.</p>
+        <button class="primary" onclick="startStroop()">Начать игру</button>
+    </div>
+
+    <div class="card">
+        <div class="icon">🔢 </div>
+        <h2>Таблица Шульте</h2>
+        <p>Находи числа по порядку. Старайся действовать быстро и без ошибок.</p>
+        <button class="primary" onclick="startSchulte()">Начать игру</button>
+    </div>
+
+    <div class="card">
+        <div class="icon">🔍 </div>
+        <h2>Визуальный поиск</h2>
+        <p>Находи нужные символы среди похожих. Проверяй скорость зрительного внимания.</p>
+        <button class="primary" onclick="startSearch()">Начать игру</button>
+    </div>
+
+</div>
+
+<div id="game" class="game-screen">
+
+    <h2 id="gameTitle"></h2>
+    <p id="instruction" style="color:#aab1c1"></p>
+
+    <div class="game-info">
+        <div>Время<strong id="timer">0</strong></div>
+        <div>Очки<strong id="points">0</strong></div>
+        <div>Осталось<strong id="remaining">0</strong></div>
+    </div>
+
+    <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div id="playArea"></div>
+
+    <button class="secondary back" onclick="goHome()">В меню</button>
+
+</div>
+
+<div id="result" class="result">
+    <h2>Испытание завершено!</h2>
+    <div class="result-score" id="finalScore">0</div>
+    <p id="resultText" style="color:#aab1c1"></p>
+    <button class="primary" id="again">Попробовать ещё раз</button>
+    <button class="secondary back" onclick="goHome()">Вернуться в меню</button>
+</div>
+
+</div>
+
+<script>
+
+let score = 0;
+let time = 0;
+let timerInterval = null;
+let gameType = "";
+let total = 0;
+let current = 0;
+let errors = 0;
+let gameEnded = false;
+let startTime = 0;
+let searchFound = 0;
+let searchTargets = 0;
+
+const colors = [
+    {name:"Красный", value:"#ff5252"},
+    {name:"Синий", value:"#4b9cff"},
+    {name:"Зелёный", value:"#43d69b"},
+    {name:"Жёлтый", value:"#f5c542"}
+];
+
+function shuffle(array) {
+    return [...array].sort(() => Math.random() - 0.5);
+}
+
+function showGame(title, instruction) {
+    clearInterval(timerInterval);
+
+    document.getElementById("menu").style.display = "none";
+    document.getElementById("result").style.display = "none";
+    document.getElementById("game").style.display = "block";
+
+    document.getElementById("gameTitle").textContent = title;
+    document.getElementById("instruction").textContent = instruction;
+
+    score = 0;
+    time = 0;
+    errors = 0;
+    gameEnded = false;
+    startTime = Date.now();
+
+    updateStats();
+
+    timerInterval = setInterval(() => {
+        if (gameEnded) return;
+        time++;
+        document.getElementById("timer").textContent = time + "с";
+    }, 1000);
+}
+
+function updateStats() {
+    document.getElementById("points").textContent = score;
+    document.getElementById("remaining").textContent =
+        Math.max(0, total - current);
+}
+
+function updateProgress() {
+    const percent = total ? current / total * 100 : 0;
+    document.getElementById("progressBar").style.width = percent + "%";
+}
+
+function startStroop() {
+    gameType = "stroop";
+    total = 20;
+    current = 0;
+
+    showGame(
+        "Тест Струпа",
+        "Выбери цвет текста, а не написанное слово."
+    );
+
+    nextStroop();
+}
+
+function nextStroop() {
+    if (current >= total) {
+15:17
+finishGame();
+        return;
+    }
+
+    current++;
+    updateStats();
+    updateProgress();
+
+    const color = colors[Math.floor(Math.random() * colors.length)];
+
+    let word = colors[Math.floor(Math.random() * colors.length)];
+
+    while (word.name === color.name) {
+        word = colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    const area = document.getElementById("playArea");
+
+    area.innerHTML = `
+        <div class="big-word" style="color:${color.value}">
+            ${word.name}
+        </div>
+        <div class="answers" id="answers"></div>
+    `;
+
+    shuffle(colors).forEach(item => {
+        const button = document.createElement("button");
+        button.className = "answer";
+        button.textContent = item.name;
+
+        button.addEventListener("click", () => {
+            if (gameEnded) return;
+
+            if (item.name === color.name) {
+                score += 10;
+            } else {
+                errors++;
+                score = Math.max(0, score - 5);
+            }
+
+            nextStroop();
+        });
+
+        document.getElementById("answers").appendChild(button);
+    });
+
+    updateStats();
+}
+
+function startSchulte() {
+    gameType = "schulte";
+    total = 25;
+    current = 1;
+
+    showGame(
+        "Таблица Шульте",
+        "Найди все числа от 1 до 25 по порядку."
+    );
+
+    const numbers = shuffle(
+        Array.from({length:25}, (_,i) => i + 1)
+    );
+
+    const area = document.getElementById("playArea");
+
+    area.innerHTML = '<div class="schulte" id="schulteGrid"></div>';
+
+    numbers.forEach(number => {
+        const button = document.createElement("button");
+
+        button.className = "cell";
+        button.textContent = number;
+
+        button.addEventListener("click", () => {
+            if (gameEnded || button.classList.contains("done")) return;
+
+            if (number === current) {
+                button.classList.add("done");
+                current++;
+                score += 4;
+
+                updateStats();
+                updateProgress();
+
+                if (current > 25) finishGame();
+
+            } else {
+                errors++;
+                button.classList.add("wrong");
+
+                setTimeout(() => {
+                    button.classList.remove("wrong");
+                }, 300);
+            }
+        });
+
+        document.getElementById("schulteGrid").appendChild(button);
+    });
+
+    updateStats();
+}
+
+function startSearch() {
+    gameType = "search";
+    total = 12;
+    current = 0;
+    searchFound = 0;
+
+    showGame(
+        "Визуальный поиск",
+        "Найди все символы ★ среди других символов."
+    );
+
+    const symbols = ["★","◆","●","▲","■","✦"];
+    const items = [];
+
+    searchTargets = total;
+
+    for (let i = 0; i < total; i++) {
+        items.push("★");
+    }
+
+    while (items.length < 25) {
+        const symbol = symbols[
+            Math.floor(Math.random() * symbols.length)
+        ];
+
+        if (symbol !== "★") items.push(symbol);
+    }
+
+    shuffle(items);
+
+    const area = document.getElementById("playArea");
+
+    area.innerHTML = '<div class="search-grid" id="searchGrid"></div>';
+
+    items.forEach(symbol => {
+        const button = document.createElement("button");
+
+        button.className = "search-cell";
+        button.textContent = symbol;
+
+        button.addEventListener("click", () => {
+            if (gameEnded || button.classList.contains("found")) return;
+
+            if (symbol === "★") {
+                button.classList.add("found");
+                searchFound++;
+                current++;
+                score += 10;
+
+                updateStats();
+                updateProgress();
+
+                if (searchFound === searchTargets) {
+                    finishGame();
+                }
+
+            } else {
+                errors++;
+                button.classList.add("wrong");
+
+                setTimeout(() => {
+                    button.classList.remove("wrong");
+                }, 300);
+            }
+        });
+15:17
+document.getElementById("searchGrid").appendChild(button);
+    });
+
+    updateStats();
+}
+
+function finishGame() {
+    if (gameEnded) return;
+
+    gameEnded = true;
+    clearInterval(timerInterval);
+
+    const elapsed = Math.floor((Date.now() - startTime) / 1000);
+
+    document.getElementById("game").style.display = "none";
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("finalScore").textContent = score;
+
+    document.getElementById("resultText").textContent =
+        "Время: " + elapsed + " сек. Ошибок: " + errors + ".";
+
+    const games = Number(localStorage.getItem("games") || 0) + 1;
+    const best = Math.max(
+        score,
+        Number(localStorage.getItem("best") || 0)
+    );
+
+    localStorage.setItem("games", games);
+    localStorage.setItem("best", best);
+
+    updateMenuStats();
+
+    document.getElementById("again").onclick = () => {
+        if (gameType === "stroop") startStroop();
+        if (gameType === "schulte") startSchulte();
+        if (gameType === "search") startSearch();
+    };
+}
+
+function updateMenuStats() {
+    document.getElementById("totalGames").textContent =
+        localStorage.getItem("games") || 0;
+
+    document.getElementById("bestScore").textContent =
+        localStorage.getItem("best") || 0;
+}
+
+function goHome() {
+    clearInterval(timerInterval);
+    gameEnded = true;
+
+    document.getElementById("game").style.display = "none";
+    document.getElementById("result").style.display = "none";
+    document.getElementById("menu").style.display = "grid";
+
+    updateMenuStats();
+}
+
+updateMenuStats();
+
+</script>
+
+</body>
+</html>
